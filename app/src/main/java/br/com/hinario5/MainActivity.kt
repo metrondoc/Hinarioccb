@@ -82,8 +82,8 @@ class MainActivity : AppCompatActivity() {
             override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
         })
         lista.setOnItemClickListener { _, _, i, _ ->
-            MainActivity.lista = (0 until adapter.count).map { adapter.getItem(it)!! }
-            startActivity(Intent(this, HymnActivity::class.java).putExtra("i", i))
+            MainActivity.lista = todos
+            startActivity(Intent(this, HymnActivity::class.java).putExtra("i", todos.indexOf(adapter.getItem(i)!!)))
         }
     }
 }
