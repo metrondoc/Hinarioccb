@@ -16,6 +16,7 @@ data class Hino(val numero: Int, val titulo: String, val letra: String, val revi
 fun norm(s: String) = Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "")
 
 class MainActivity : AppCompatActivity() {
+    companion object { var lista: List<Hino> = emptyList() }
     private lateinit var todos: List<Hino>
     private lateinit var adapter: ArrayAdapter<Hino>
 
@@ -50,9 +51,8 @@ class MainActivity : AppCompatActivity() {
             override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
         })
         lista.setOnItemClickListener { _, _, i, _ ->
-            val h = adapter.getItem(i)!!
-            startActivity(Intent(this, HymnActivity::class.java)
-                .putExtra("t", h.toString().removeSuffix("  ⚠")).putExtra("l", h.letra))
+            MainActivity.lista = (0 until adapter.count).map { adapter.getItem(it)!! }
+            startActivity(Intent(this, HymnActivity::class.java).putExtra("i", i))
         }
     }
 }
